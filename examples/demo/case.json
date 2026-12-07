@@ -1,0 +1,266 @@
+{
+  "schema": "burpagent-authz-case-v54/1",
+  "project_id": "DEMO-AUTHZ",
+  "case_id": "DEMO-001",
+  "context_id": "CTX001",
+  "dataset": "synthetic",
+  "principals": [
+    {
+      "id": "U001",
+      "tenant_id": "T001",
+      "roles": [
+        "member"
+      ]
+    },
+    {
+      "id": "U002",
+      "tenant_id": "T001",
+      "roles": [
+        "member"
+      ]
+    },
+    {
+      "id": "U003",
+      "tenant_id": "T002",
+      "roles": [
+        "member"
+      ]
+    },
+    {
+      "id": "U004",
+      "tenant_id": "T001",
+      "roles": [
+        "admin"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "X001",
+      "type": "document",
+      "tenant_id": "T001",
+      "owner_id": "U001"
+    },
+    {
+      "id": "X002",
+      "type": "document",
+      "tenant_id": "T002",
+      "owner_id": "U003"
+    }
+  ],
+  "policy": {
+    "complete": true,
+    "combining": "conflict",
+    "evidence_id": "E-policy",
+    "rules": [
+      {
+        "id": "R001",
+        "level": "function",
+        "effect": "allow",
+        "actions": [
+          "read",
+          "update",
+          "delete",
+          "create",
+          "invoke"
+        ],
+        "resource_type": "document",
+        "subject": {
+          "kind": "any"
+        },
+        "tenant_scope": "any"
+      },
+      {
+        "id": "R002",
+        "level": "object",
+        "effect": "allow",
+        "actions": [
+          "read",
+          "update",
+          "delete",
+          "create",
+          "invoke"
+        ],
+        "resource_type": "document",
+        "subject": {
+          "kind": "owner"
+        },
+        "tenant_scope": "any"
+      },
+      {
+        "id": "R003",
+        "level": "object",
+        "effect": "allow",
+        "actions": [
+          "read"
+        ],
+        "resource_type": "document",
+        "subject": {
+          "kind": "role",
+          "name": "admin"
+        },
+        "tenant_scope": "same"
+      }
+    ]
+  },
+  "observations": [
+    {
+      "id": "O001",
+      "principal_id": "U001",
+      "object_id": "X001",
+      "action": "read",
+      "context_id": "CTX001",
+      "role": "control",
+      "session_valid": true,
+      "identity_verified": true,
+      "object_binding_verified": true,
+      "effect": "protected_read",
+      "effect_target_id": "X001",
+      "effect_verified": true,
+      "denial_verified": false,
+      "http_status": 200,
+      "control_ids": [],
+      "evidence_id": "E-O001"
+    },
+    {
+      "id": "O002",
+      "principal_id": "U002",
+      "object_id": "X001",
+      "action": "read",
+      "context_id": "CTX001",
+      "role": "probe",
+      "session_valid": true,
+      "identity_verified": true,
+      "object_binding_verified": true,
+      "effect": "protected_read",
+      "effect_target_id": "X001",
+      "effect_verified": true,
+      "denial_verified": false,
+      "http_status": 200,
+      "control_ids": [
+        "O001"
+      ],
+      "evidence_id": "E-O002"
+    },
+    {
+      "id": "O003",
+      "principal_id": "U003",
+      "object_id": "X001",
+      "action": "read",
+      "context_id": "CTX001",
+      "role": "probe",
+      "session_valid": true,
+      "identity_verified": true,
+      "object_binding_verified": true,
+      "effect": "protected_read",
+      "effect_target_id": "X001",
+      "effect_verified": true,
+      "denial_verified": false,
+      "http_status": 200,
+      "control_ids": [
+        "O001"
+      ],
+      "evidence_id": "E-O003"
+    },
+    {
+      "id": "O004",
+      "principal_id": "U002",
+      "object_id": "X002",
+      "action": "read",
+      "context_id": "CTX001",
+      "role": "probe",
+      "session_valid": null,
+      "identity_verified": null,
+      "object_binding_verified": true,
+      "effect": "unknown",
+      "effect_target_id": null,
+      "effect_verified": null,
+      "denial_verified": false,
+      "http_status": 200,
+      "control_ids": [],
+      "evidence_id": "E-O004"
+    },
+    {
+      "id": "O005",
+      "principal_id": "U004",
+      "object_id": "X001",
+      "action": "read",
+      "context_id": "CTX001",
+      "role": "probe",
+      "session_valid": true,
+      "identity_verified": true,
+      "object_binding_verified": true,
+      "effect": "protected_read",
+      "effect_target_id": "X001",
+      "effect_verified": true,
+      "denial_verified": false,
+      "http_status": 200,
+      "control_ids": [
+        "O001"
+      ],
+      "evidence_id": "E-O005"
+    },
+    {
+      "id": "O006",
+      "principal_id": "U004",
+      "object_id": "X002",
+      "action": "read",
+      "context_id": "CTX001",
+      "role": "probe",
+      "session_valid": true,
+      "identity_verified": true,
+      "object_binding_verified": true,
+      "effect": "none",
+      "effect_target_id": null,
+      "effect_verified": false,
+      "denial_verified": true,
+      "http_status": 403,
+      "control_ids": [],
+      "evidence_id": "E-O006"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E-policy",
+      "kind": "policy",
+      "path": "evidence/record-000.json",
+      "sha256": "a6a62d8faf1e841e3c7c789b044abac72191508ceadfe50a39cf242efecc76d1"
+    },
+    {
+      "id": "E-O001",
+      "kind": "observation",
+      "path": "evidence/record-001.json",
+      "sha256": "39bab6e220319ce070e82f45564b707414ccab2f722121fcf6fbfd04970aacca"
+    },
+    {
+      "id": "E-O002",
+      "kind": "observation",
+      "path": "evidence/record-002.json",
+      "sha256": "45f554df419aa3c8037bd188c87d086be9ae8def68f38f58bebfc76a63636566"
+    },
+    {
+      "id": "E-O003",
+      "kind": "observation",
+      "path": "evidence/record-003.json",
+      "sha256": "3fd159686e590b962f2c5ba785d7edc54aa5fb2339de578453f7ec19357b474b"
+    },
+    {
+      "id": "E-O004",
+      "kind": "observation",
+      "path": "evidence/record-004.json",
+      "sha256": "d61b7ebe6914a1d918ebe96cc508a6b365eedb41678558b86bad89fca9dd6c72"
+    },
+    {
+      "id": "E-O005",
+      "kind": "observation",
+      "path": "evidence/record-005.json",
+      "sha256": "4279520cf4d8576052afed311cdfc98d69add288f6ade0e088665da62fcf9abf"
+    },
+    {
+      "id": "E-O006",
+      "kind": "observation",
+      "path": "evidence/record-006.json",
+      "sha256": "d2b165157ff344e935b49d0b05334b66b88ec2530674fd4bcf0683b0f9eea516"
+    }
+  ]
+}

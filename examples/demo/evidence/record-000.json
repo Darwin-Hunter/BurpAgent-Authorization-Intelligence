@@ -1,0 +1,106 @@
+{
+  "schema": "burpagent-authz-policy-record-v54/1",
+  "dataset": "synthetic",
+  "project_id": "DEMO-AUTHZ",
+  "case_id": "DEMO-001",
+  "context_id": "CTX001",
+  "principals": [
+    {
+      "id": "U001",
+      "tenant_id": "T001",
+      "roles": [
+        "member"
+      ]
+    },
+    {
+      "id": "U002",
+      "tenant_id": "T001",
+      "roles": [
+        "member"
+      ]
+    },
+    {
+      "id": "U003",
+      "tenant_id": "T002",
+      "roles": [
+        "member"
+      ]
+    },
+    {
+      "id": "U004",
+      "tenant_id": "T001",
+      "roles": [
+        "admin"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "X001",
+      "type": "document",
+      "tenant_id": "T001",
+      "owner_id": "U001"
+    },
+    {
+      "id": "X002",
+      "type": "document",
+      "tenant_id": "T002",
+      "owner_id": "U003"
+    }
+  ],
+  "policy": {
+    "complete": true,
+    "combining": "conflict",
+    "evidence_id": "E-policy",
+    "rules": [
+      {
+        "id": "R001",
+        "level": "function",
+        "effect": "allow",
+        "actions": [
+          "read",
+          "update",
+          "delete",
+          "create",
+          "invoke"
+        ],
+        "resource_type": "document",
+        "subject": {
+          "kind": "any"
+        },
+        "tenant_scope": "any"
+      },
+      {
+        "id": "R002",
+        "level": "object",
+        "effect": "allow",
+        "actions": [
+          "read",
+          "update",
+          "delete",
+          "create",
+          "invoke"
+        ],
+        "resource_type": "document",
+        "subject": {
+          "kind": "owner"
+        },
+        "tenant_scope": "any"
+      },
+      {
+        "id": "R003",
+        "level": "object",
+        "effect": "allow",
+        "actions": [
+          "read"
+        ],
+        "resource_type": "document",
+        "subject": {
+          "kind": "role",
+          "name": "admin"
+        },
+        "tenant_scope": "same"
+      }
+    ]
+  }
+}

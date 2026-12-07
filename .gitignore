@@ -1,0 +1,37 @@
+# Secrets and auth
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*token*
+*secret*
+
+# Local environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.idea/
+.vscode/
+
+# Private results and user data
+authz_v54/
+BurpAgentBackups/
+reports/
+results/
+*.sqlite
+*.sqlite3
+*.db
+*.har
+*.pcap
+*.log
+*.bak
+*.zip
+
+# Local AI artifacts
+*.gguf
+models/

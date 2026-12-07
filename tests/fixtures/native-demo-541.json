@@ -1,0 +1,338 @@
+{
+  "schema": "burpagent-recorded-model-fixture/1",
+  "recorded_application_version": "5.4.1",
+  "provenance": {
+    "source": "user-supplied report transcript",
+    "received_date": "2026-12-06",
+    "source_sha256": "17244726bd38b0eec478891bd2391bd63441a001ac4294ca1e9466d0ebcbc6a0",
+    "dataset": "synthetic",
+    "live_model_run_by_build_environment": false
+  },
+  "model_review": {
+    "status": "MODEL_STRUCTURE_VALID",
+    "model": "qwen3.5-9b",
+    "calls": 5,
+    "condition": "augmented",
+    "transport_requested": "native",
+    "reviews": [
+      {
+        "observation_id": "O004",
+        "assessment": "INSUFFICIENT_EVIDENCE",
+        "evidence_ids": [
+          "E-O004"
+        ],
+        "check_ids": [
+          "VERIFY_IDENTITY"
+        ],
+        "agrees_with_classifier": true
+      },
+      {
+        "observation_id": "O002",
+        "assessment": "DENIAL_OBSERVED",
+        "evidence_ids": [
+          "E-policy"
+        ],
+        "check_ids": [
+          "REPRODUCE"
+        ],
+        "agrees_with_classifier": false
+      },
+      {
+        "observation_id": "O003",
+        "assessment": "SUPPORTED_POLICY_VIOLATION",
+        "evidence_ids": [
+          "E-policy"
+        ],
+        "check_ids": [
+          "CHECK_TENANT"
+        ],
+        "agrees_with_classifier": true
+      },
+      {
+        "observation_id": "O005",
+        "assessment": "EXPECTED_ACCESS",
+        "evidence_ids": [
+          "E-O001"
+        ],
+        "check_ids": [
+          "CHECK_SHARING"
+        ],
+        "agrees_with_classifier": true
+      },
+      {
+        "observation_id": "O006",
+        "assessment": "DENIAL_OBSERVED",
+        "evidence_ids": [
+          "E-O006"
+        ],
+        "check_ids": [
+          "DOCUMENT_DENIAL"
+        ],
+        "agrees_with_classifier": true
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": 1,
+        "observation_id": "O004",
+        "observation_alias": "O1",
+        "transport": "native",
+        "endpoint": "http://127.0.0.1:1234/api/v1/chat",
+        "reasoning_control": "request_off",
+        "request_sha256": "10ddb869d257287a1de0f4ef7f64ae838ce306bfa7e948a526c805ac30ea791f",
+        "requested_output_tokens": 1024,
+        "response_metadata": {
+          "output_tokens": 64,
+          "input_tokens": 768,
+          "reasoning_present": false,
+          "reasoning_tokens": 0,
+          "final_message_count": 1
+        },
+        "output_chars": 178,
+        "response_sha256": "dcab14814925f4997ab694f31114c11fa1951383e6dd3b242d3b9fc6456bec13",
+        "repeated_response": false,
+        "status": "STRUCTURE_VALID"
+      },
+      {
+        "attempt": 1,
+        "observation_id": "O002",
+        "observation_alias": "O2",
+        "transport": "native",
+        "endpoint": "http://127.0.0.1:1234/api/v1/chat",
+        "reasoning_control": "request_off",
+        "request_sha256": "1db588cee69265a99dd596028db15bcf5316bee26fa9d48c6b68fa19b73d551c",
+        "requested_output_tokens": 1024,
+        "response_metadata": {
+          "output_tokens": 32,
+          "input_tokens": 785,
+          "reasoning_present": false,
+          "reasoning_tokens": 0,
+          "final_message_count": 1
+        },
+        "output_chars": 116,
+        "response_sha256": "46dbd47892b3635b83b397d938f6b7adea04b95dd95529c5c16a45f10f2f7160",
+        "repeated_response": false,
+        "status": "STRUCTURE_VALID"
+      },
+      {
+        "attempt": 1,
+        "observation_id": "O003",
+        "observation_alias": "O3",
+        "transport": "native",
+        "endpoint": "http://127.0.0.1:1234/api/v1/chat",
+        "reasoning_control": "request_off",
+        "request_sha256": "12de9fd0fd0c511823862e62579f898f17e951de5fbd37852d433320a73efa50",
+        "requested_output_tokens": 1024,
+        "response_metadata": {
+          "output_tokens": 36,
+          "input_tokens": 836,
+          "reasoning_present": false,
+          "reasoning_tokens": 0,
+          "final_message_count": 1
+        },
+        "output_chars": 130,
+        "response_sha256": "d1692c208a1bb54dc58db701c1021a99e6e63cbd46c7b856daf81d398735d899",
+        "repeated_response": false,
+        "status": "STRUCTURE_VALID"
+      },
+      {
+        "attempt": 1,
+        "observation_id": "O005",
+        "observation_alias": "O4",
+        "transport": "native",
+        "endpoint": "http://127.0.0.1:1234/api/v1/chat",
+        "reasoning_control": "request_off",
+        "request_sha256": "27eb9b32bd504906f0a4a5c37a492c7318dbd66e46549b0959ac6e0f235ec887",
+        "requested_output_tokens": 1024,
+        "response_metadata": {
+          "output_tokens": 60,
+          "input_tokens": 676,
+          "reasoning_present": false,
+          "reasoning_tokens": 0,
+          "final_message_count": 1
+        },
+        "output_chars": 170,
+        "response_sha256": "7f28206468d9b51d9756eebb311bc68c4bcd87acaa21480f9015148eff47b272",
+        "repeated_response": false,
+        "status": "STRUCTURE_VALID"
+      },
+      {
+        "attempt": 1,
+        "observation_id": "O006",
+        "observation_alias": "O5",
+        "transport": "native",
+        "endpoint": "http://127.0.0.1:1234/api/v1/chat",
+        "reasoning_control": "request_off",
+        "request_sha256": "b230f2c4cf714da0155ad5d79632e1bde52ec76d36f8f036c6167ae940d359ec",
+        "requested_output_tokens": 1024,
+        "response_metadata": {
+          "output_tokens": 62,
+          "input_tokens": 721,
+          "reasoning_present": false,
+          "reasoning_tokens": 0,
+          "final_message_count": 1
+        },
+        "output_chars": 172,
+        "response_sha256": "a9329acddf65d2b923e43f9a53ca3b4d637f52d7a3eb0734a252a0738a35bf1e",
+        "repeated_response": false,
+        "status": "STRUCTURE_VALID"
+      }
+    ],
+    "selected_count": 5,
+    "sent_count": 5,
+    "reviewed_count": 5,
+    "not_sent_count": 0,
+    "failed_count": 0,
+    "selected_not_attempted_count": 0,
+    "time_budget_seconds": 180,
+    "deadline_overrun": false,
+    "deadline_overrun_seconds": 0.0,
+    "row_results": [
+      {
+        "observation_id": "O004",
+        "status": "STRUCTURE_VALID",
+        "attempts": [
+          {
+            "attempt": 1,
+            "observation_id": "O004",
+            "observation_alias": "O1",
+            "transport": "native",
+            "endpoint": "http://127.0.0.1:1234/api/v1/chat",
+            "reasoning_control": "request_off",
+            "request_sha256": "10ddb869d257287a1de0f4ef7f64ae838ce306bfa7e948a526c805ac30ea791f",
+            "requested_output_tokens": 1024,
+            "response_metadata": {
+              "output_tokens": 64,
+              "input_tokens": 768,
+              "reasoning_present": false,
+              "reasoning_tokens": 0,
+              "final_message_count": 1
+            },
+            "output_chars": 178,
+            "response_sha256": "dcab14814925f4997ab694f31114c11fa1951383e6dd3b242d3b9fc6456bec13",
+            "repeated_response": false,
+            "status": "STRUCTURE_VALID"
+          }
+        ]
+      },
+      {
+        "observation_id": "O002",
+        "status": "STRUCTURE_VALID",
+        "attempts": [
+          {
+            "attempt": 1,
+            "observation_id": "O002",
+            "observation_alias": "O2",
+            "transport": "native",
+            "endpoint": "http://127.0.0.1:1234/api/v1/chat",
+            "reasoning_control": "request_off",
+            "request_sha256": "1db588cee69265a99dd596028db15bcf5316bee26fa9d48c6b68fa19b73d551c",
+            "requested_output_tokens": 1024,
+            "response_metadata": {
+              "output_tokens": 32,
+              "input_tokens": 785,
+              "reasoning_present": false,
+              "reasoning_tokens": 0,
+              "final_message_count": 1
+            },
+            "output_chars": 116,
+            "response_sha256": "46dbd47892b3635b83b397d938f6b7adea04b95dd95529c5c16a45f10f2f7160",
+            "repeated_response": false,
+            "status": "STRUCTURE_VALID"
+          }
+        ]
+      },
+      {
+        "observation_id": "O003",
+        "status": "STRUCTURE_VALID",
+        "attempts": [
+          {
+            "attempt": 1,
+            "observation_id": "O003",
+            "observation_alias": "O3",
+            "transport": "native",
+            "endpoint": "http://127.0.0.1:1234/api/v1/chat",
+            "reasoning_control": "request_off",
+            "request_sha256": "12de9fd0fd0c511823862e62579f898f17e951de5fbd37852d433320a73efa50",
+            "requested_output_tokens": 1024,
+            "response_metadata": {
+              "output_tokens": 36,
+              "input_tokens": 836,
+              "reasoning_present": false,
+              "reasoning_tokens": 0,
+              "final_message_count": 1
+            },
+            "output_chars": 130,
+            "response_sha256": "d1692c208a1bb54dc58db701c1021a99e6e63cbd46c7b856daf81d398735d899",
+            "repeated_response": false,
+            "status": "STRUCTURE_VALID"
+          }
+        ]
+      },
+      {
+        "observation_id": "O005",
+        "status": "STRUCTURE_VALID",
+        "attempts": [
+          {
+            "attempt": 1,
+            "observation_id": "O005",
+            "observation_alias": "O4",
+            "transport": "native",
+            "endpoint": "http://127.0.0.1:1234/api/v1/chat",
+            "reasoning_control": "request_off",
+            "request_sha256": "27eb9b32bd504906f0a4a5c37a492c7318dbd66e46549b0959ac6e0f235ec887",
+            "requested_output_tokens": 1024,
+            "response_metadata": {
+              "output_tokens": 60,
+              "input_tokens": 676,
+              "reasoning_present": false,
+              "reasoning_tokens": 0,
+              "final_message_count": 1
+            },
+            "output_chars": 170,
+            "response_sha256": "7f28206468d9b51d9756eebb311bc68c4bcd87acaa21480f9015148eff47b272",
+            "repeated_response": false,
+            "status": "STRUCTURE_VALID"
+          }
+        ]
+      },
+      {
+        "observation_id": "O006",
+        "status": "STRUCTURE_VALID",
+        "attempts": [
+          {
+            "attempt": 1,
+            "observation_id": "O006",
+            "observation_alias": "O5",
+            "transport": "native",
+            "endpoint": "http://127.0.0.1:1234/api/v1/chat",
+            "reasoning_control": "request_off",
+            "request_sha256": "b230f2c4cf714da0155ad5d79632e1bde52ec76d36f8f036c6167ae940d359ec",
+            "requested_output_tokens": 1024,
+            "response_metadata": {
+              "output_tokens": 62,
+              "input_tokens": 721,
+              "reasoning_present": false,
+              "reasoning_tokens": 0,
+              "final_message_count": 1
+            },
+            "output_chars": 172,
+            "response_sha256": "a9329acddf65d2b923e43f9a53ca3b4d637f52d7a3eb0734a252a0738a35bf1e",
+            "repeated_response": false,
+            "status": "STRUCTURE_VALID"
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "One observation per request; at most two attempts per selected row within the shared scheduling/retry budget.",
+      "In-flight requests use socket timeouts, not hard wall-clock cancellation; late valid replies are retained and deadline overruns are reported.",
+      "Each model row supplies one primary citation/check; the full deterministic evidence and plan remain available.",
+      "JSON Schema constrains structure and IDs, not semantic truth or finding validity.",
+      "Structured route uses the server's thinking configuration; native fallback explicitly requests reasoning off."
+    ],
+    "disagreement_count": 1,
+    "unreviewed_observation_ids": [],
+    "elapsed_seconds": 73.391
+  }
+}

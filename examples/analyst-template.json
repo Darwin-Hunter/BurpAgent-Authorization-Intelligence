@@ -1,0 +1,59 @@
+{
+  "schema": "burpagent-authz-case-v54/1",
+  "project_id": "MY-PROJECT",
+  "case_id": "CASE-001",
+  "context_id": "CTX001",
+  "dataset": "analyst",
+  "principals": [
+    {
+      "id": "U001",
+      "tenant_id": "T001",
+      "roles": [
+        "member"
+      ]
+    },
+    {
+      "id": "U002",
+      "tenant_id": "T001",
+      "roles": [
+        "member"
+      ]
+    },
+    {
+      "id": "U003",
+      "tenant_id": "T002",
+      "roles": [
+        "member"
+      ]
+    },
+    {
+      "id": "U004",
+      "tenant_id": "T001",
+      "roles": [
+        "admin"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "X001",
+      "type": "document",
+      "tenant_id": "T001",
+      "owner_id": "U001"
+    },
+    {
+      "id": "X002",
+      "type": "document",
+      "tenant_id": "T002",
+      "owner_id": "U003"
+    }
+  ],
+  "policy": {
+    "complete": false,
+    "combining": "conflict",
+    "evidence_id": "E-policy",
+    "rules": []
+  },
+  "observations": [],
+  "evidence": []
+}

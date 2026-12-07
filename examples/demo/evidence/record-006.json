@@ -1,0 +1,25 @@
+{
+  "schema": "burpagent-authz-observation-record-v54/1",
+  "dataset": "synthetic",
+  "project_id": "DEMO-AUTHZ",
+  "case_id": "DEMO-001",
+  "context_id": "CTX001",
+  "observation": {
+    "id": "O006",
+    "principal_id": "U004",
+    "object_id": "X002",
+    "action": "read",
+    "context_id": "CTX001",
+    "role": "probe",
+    "session_valid": true,
+    "identity_verified": true,
+    "object_binding_verified": true,
+    "effect": "none",
+    "effect_target_id": null,
+    "effect_verified": false,
+    "denial_verified": true,
+    "http_status": 403,
+    "control_ids": [],
+    "evidence_id": "E-O006"
+  }
+}
